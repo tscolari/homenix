@@ -554,11 +554,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795726995,
-        "narHash": "sha256-kruxDc1Ep0B/3fJBgcUBGDixkmavsYJ2T02crbZiT1E=",
+        "lastModified": 1796120298,
+        "narHash": "sha256-MLOTVS8A1i5kiKvlA/+TrW5vUmrhE3BLrrqonkgZyg0=",
         "owner": "tscolari",
         "repo": "worktool",
-        "rev": "d67946eb50b9ecd41ddeb04b0099f4e1d1e73012",
+        "rev": "374f97b8c19ec34830e8678ef73a3c51de47b30d",
         "type": "github"
       },
       "original": {
