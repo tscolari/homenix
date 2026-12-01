@@ -44,6 +44,7 @@ in
     ./_darwin.nix
     ./btop.nix
     ./docker.nix
+    ./foyle.nix
     ./go.nix
     ./lazydocker.nix
     ./lazygit.nix

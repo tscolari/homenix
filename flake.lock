@@ -188,6 +188,26 @@
         "type": "github"
       }
     },
+    "foyle": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796140431,
+        "narHash": "sha256-gjmf+BPAqceagLBgfnDVpQHs/1KkMPo2lSHVPb80xqc=",
+        "owner": "tscolari",
+        "repo": "foyle",
+        "rev": "0aa1f97c50111ff41e7801d9aa8335f2d2088a64",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tscolari",
+        "repo": "foyle",
+        "type": "github"
+      }
+    },
     "hyprexpo": {
       "flake": false,
       "locked": {
@@ -413,6 +433,7 @@
     "root": {
       "inputs": {
         "ags": "ags",
+        "foyle": "foyle",
         "hyprexpo": "hyprexpo",
         "nixneovimplugins": "nixneovimplugins",
         "nixpkgs": "nixpkgs",

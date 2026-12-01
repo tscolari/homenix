@@ -50,6 +50,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    foyle = {
+      url = "github:tscolari/foyle";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # oh-my-pi (`omp`) - standalone coding agent, sibling of pi-coding-agent.
     # Ships its own flake with a home-manager module, imported below. nixpkgs is
     # deliberately NOT followed: upstream pins bun, a rust-toolchain.toml and
@@ -66,6 +71,7 @@
       ags,
       hyprexpo,
       worktool,
+      foyle,
       oh-my-pi,
       ...
     }:
@@ -89,6 +95,8 @@
         default = final: prev: {
           # From worktool's own flake. Consumed by modules/packages/go.nix.
           work = worktool.packages.${final.stdenv.hostPlatform.system}.default;
+
+          foyle = foyle.packages.${final.stdenv.hostPlatform.system}.default;
 
           homenix = {
             # Required for the nvim module.
