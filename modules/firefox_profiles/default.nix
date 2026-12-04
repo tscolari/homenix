@@ -16,7 +16,11 @@ let
 
   cfg = config.programs.homenix.firefox_profiles;
 
-  firefoxBin = "${config.programs.homenix.firefox_profiles.package}/bin/firefox";
+  firefoxBin =
+    if pkgs.stdenv.isDarwin then
+      "${cfg.package}/Applications/Firefox.app/Contents/MacOS/firefox"
+    else
+      "${cfg.package}/bin/firefox";
 
 in
 {
@@ -30,7 +34,9 @@ in
 
     package = mkOption {
       type = types.package;
-      default = pkgs.firefox;
+      # See modules/packages: the wrapped darwin build loses profile access.
+      default = if pkgs.stdenv.isDarwin then pkgs.firefox-bin-unwrapped else pkgs.firefox;
+      defaultText = literalExpression "if pkgs.stdenv.isDarwin then pkgs.firefox-bin-unwrapped else pkgs.firefox";
       description = "Firefox package";
     };
   };

@@ -201,6 +201,11 @@ in
           ]
         )
       )
-      ++ lib.optional (!cfg.skipFirefox) (nixGLWrapIfReq pkgs.firefox);
+      ++ lib.optional (!cfg.skipFirefox) (
+        # Darwin: Mozilla's signed bundle. nixpkgs' wrapper swaps the main
+        # executable for a script and ad-hoc re-signs it, so every rebuild is a
+        # new code identity to macOS and loses access to the profile dir.
+        if pkgs.stdenv.isDarwin then pkgs.firefox-bin-unwrapped else nixGLWrapIfReq pkgs.firefox
+      );
   };
 }
