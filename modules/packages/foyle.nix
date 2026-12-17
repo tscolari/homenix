@@ -22,6 +22,14 @@ let
   # PATH would block every end.
   foyleBin = "${pkgs.foyle}/bin/foyle";
 
+  # Unset options are left out, so foyle's own defaults apply.
+  configLines = [
+    "dest=${cfg.dest}"
+  ]
+  ++ optional (cfg.path != null) "path=${cfg.path}"
+  ++ optional (cfg.remote != null) "remote=${cfg.remote}"
+  ++ optional (cfg.frontmatter != null) "frontmatter=frontmatter.yaml";
+
 in
 
 {
@@ -51,14 +59,50 @@ in
         every workspace when `work end` runs.
       '';
     };
+
+    # path, remote and frontmatter need a foyle with template support: older
+    # foyle rejects unknown config keys, so every archive would fail.
+    path = mkOption {
+      type = types.nullOr types.str;
+      default = "{{.remote.name | default .repo}}/{{.ticket}}";
+      description = ''
+        Template for the archive folder under `dest` (foyle's `path`). Null
+        leaves it out, and foyle uses `{{.repo}}/{{.ticket}}`.
+      '';
+    };
+
+    remote = mkOption {
+      type = types.nullOr types.str;
+      default = null;
+      description = ''
+        The git remote whose URL feeds the templates' `.remote` (foyle's
+        `remote`). Null leaves it out, and foyle uses `origin`.
+      '';
+    };
+
+    frontmatter = mkOption {
+      type = types.nullOr types.attrs;
+      default = {
+        Origin = "[[{{.remote.name | default .repo}} {{.ticket}}]]";
+        "Created At" = "[[{{.archived | date \"2006-01-02\"}}]]";
+        Tags = [ "llm-archive" ];
+      };
+      description = ''
+        Extra frontmatter keys, whose string values are foyle templates.
+        Written to ~/.config/foyle/frontmatter.yaml, which the config points
+        at. Null leaves foyle's frontmatter as it is.
+      '';
+    };
   };
 
   config = mkIf enabled {
     home.packages = [ pkgs.foyle ];
 
-    xdg.configFile."foyle/config".text = ''
-      dest=${cfg.dest}
-    '';
+    xdg.configFile."foyle/config".text = concatLines configLines;
+
+    xdg.configFile."foyle/frontmatter.yaml" = mkIf (cfg.frontmatter != null) {
+      source = (pkgs.formats.yaml { }).generate "foyle-frontmatter.yaml" cfg.frontmatter;
+    };
 
     xdg.configFile."work/hooks/pre-end" = mkIf cfg.worktoolHook {
       executable = true;
@@ -74,6 +118,7 @@ in
         set -- archive \
         	--worktree "$WORK_PATH" \
         	--repo "$(basename "$WORK_REPO")" \
+        	--repo-dir "$WORK_REPO" \
         	--branch "''${WORK_BRANCH:-}"
         [ "''${WORK_DRY_RUN:-}" = 1 ] && set -- "$@" --dry-run
         [ "''${WORK_FORCE:-}" = 1 ] && set -- "$@" --force
