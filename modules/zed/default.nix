@@ -143,7 +143,11 @@ in
 
         soft_wrap = "none";
         languages = {
-          Markdown = { soft_wrap = "editor_width"; };
+          Markdown = {
+            soft_wrap = "editor_width";
+            # Visual guide only; soft wrap still follows the editor width.
+            wrap_guides = [ 120 ];
+          };
           JSON = { soft_wrap = "editor_width"; };
           JSONC = { soft_wrap = "editor_width"; };
           YAML = { soft_wrap = "editor_width"; };
