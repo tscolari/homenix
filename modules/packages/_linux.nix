@@ -18,7 +18,7 @@ let
 in
 
 {
-  config = mkIf (cfg.enable && config.programs.homenix.enable && pkgs.stdenv.isLinux) {
+  config = mkIf (cfg.enable && config.programs.homenix.enable && pkgs.stdenv.hostPlatform.isLinux) {
     programs.obs-studio = {
       enable = true;
       plugins = with pkgs.obs-studio-plugins; [

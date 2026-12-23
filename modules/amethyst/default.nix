@@ -459,7 +459,7 @@ in
     };
   };
 
-  config = mkIf (config.programs.homenix.enable && cfg.enable && pkgs.stdenv.isDarwin) {
+  config = mkIf (config.programs.homenix.enable && cfg.enable && pkgs.stdenv.hostPlatform.isDarwin) {
     assertions = [
       {
         assertion = !config.programs.homenix.omniwm.enable && !config.programs.homenix.aerospace.enable;

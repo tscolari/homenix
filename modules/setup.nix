@@ -15,7 +15,7 @@ with lib;
   config = mkIf config.programs.homenix.enable {
     home = {
       file = mkMerge [
-        (mkIf pkgs.stdenv.isLinux {
+        (mkIf pkgs.stdenv.hostPlatform.isLinux {
           ".config/homenix/bin/launch-or-focus-tui".source = ../bin/launch-or-focus-tui;
           ".config/homenix/bin/launch-floating".source = ../bin/launch-floating;
           ".config/homenix/bin/omarchy-launch-webapp".source = ../bin/omarchy-launch-webapp;
@@ -27,7 +27,7 @@ with lib;
         # beginning/end of document (the Linux-standard behaviour).
         # DefaultKeyBindings.dict is honoured by all Cocoa/AppKit text views
         # (Safari, Notes, Mail, most native apps).
-        (mkIf pkgs.stdenv.isDarwin {
+        (mkIf pkgs.stdenv.hostPlatform.isDarwin {
           "Library/KeyBindings/DefaultKeyBindings.dict".text = ''
             {
               "\UF729"  = moveToBeginningOfLine:;              /* Home */

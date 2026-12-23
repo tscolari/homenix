@@ -96,7 +96,7 @@ in
         asyncrun-vim
         dracula-nvim
         fzf-vim
-        kanagawa-paper-nvim
+        kanagawa-paper
         lsp-colors-nvim
         mason-lspconfig-nvim
         mason-nvim

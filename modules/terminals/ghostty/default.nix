@@ -15,7 +15,7 @@ let
 
   # nixpkgs' ghostty only builds on Linux; macOS uses the upstream .app bundle.
   package =
-    if pkgs.stdenv.isDarwin then pkgs.unstable.ghostty-bin else nixGLWrapIfReq pkgs.unstable.ghostty;
+    if pkgs.stdenv.hostPlatform.isDarwin then pkgs.unstable.ghostty-bin else nixGLWrapIfReq pkgs.unstable.ghostty;
 
 in
 
@@ -54,8 +54,8 @@ in
             # On macOS, window-decoration = false drops the frame and with it
             # the rounded corners (and NSConvolutionOverride1). hidden only
             # drops the titlebar; drag with Option+click on the frame.
-            "window-decoration" = mkIf pkgs.stdenv.isLinux false;
-            "macos-titlebar-style" = mkIf pkgs.stdenv.isDarwin "hidden";
+            "window-decoration" = mkIf pkgs.stdenv.hostPlatform.isLinux false;
+            "macos-titlebar-style" = mkIf pkgs.stdenv.hostPlatform.isDarwin "hidden";
             "window-theme" = "ghostty";
             "window-padding-x" = 10;
             "window-padding-y" = 10;

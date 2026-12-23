@@ -56,7 +56,7 @@ with lib;
   };
 
   config = mkIf config.programs.homenix.enable (mkMerge [
-    (mkIf pkgs.stdenv.isLinux {
+    (mkIf pkgs.stdenv.hostPlatform.isLinux {
       # pamShim is only enabled on non-nixos Linux environments.
       # It's required to allow hyprlock to authenticate using the PAM.
       # pam_shim module is not imported on Darwin so this option doesn't exist there.
@@ -71,7 +71,7 @@ with lib;
       programs.homenix.skhd.enable = mkDefault false;
     })
 
-    (mkIf pkgs.stdenv.isDarwin {
+    (mkIf pkgs.stdenv.hostPlatform.isDarwin {
       # Linux-only modules default to disabled on Darwin.
       # gtk defaults to (hyprland.enable || gnome.enable) and qt defaults to hyprland.enable,
       # so they will also be false by cascade.

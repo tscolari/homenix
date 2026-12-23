@@ -38,7 +38,7 @@ let
 
 in
 {
-  config = lib.mkIf (cfg.enable && config.programs.homenix.enable && pkgs.stdenv.isLinux) {
+  config = lib.mkIf (cfg.enable && config.programs.homenix.enable && pkgs.stdenv.hostPlatform.isLinux) {
     home.packages = [
       bluetui
     ];

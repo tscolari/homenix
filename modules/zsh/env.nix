@@ -36,7 +36,7 @@ in
         NPM_CONFIG_PREFIX = "$HOME/.npm-global";
 
         SOFTHSM2_PATH = "${pkgs.softhsm}/lib/softhsm/libsofthsm2.so";
-      } // lib.optionalAttrs pkgs.stdenv.isLinux {
+      } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         ELECTRON_DISABLE_SANDBOX = "1";
         ELECTRON_OZONE_PLATFORM_HINT = "wayland";
       };
@@ -52,7 +52,7 @@ in
       );
     };
 
-    programs.zsh.sessionVariables = lib.mkIf pkgs.stdenv.isLinux {
+    programs.zsh.sessionVariables = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       XDG_DATA_DIRS = "$XDG_DATA_DIRS:/var/lib/flatpak/exports/share:$HOME/.local/share/flatpak/exports/share";
 
       # SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/gcr/ssh";

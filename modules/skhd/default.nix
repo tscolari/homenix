@@ -57,7 +57,7 @@ in
     };
   };
 
-  config = mkIf (config.programs.homenix.enable && cfg.enable && pkgs.stdenv.isDarwin) {
+  config = mkIf (config.programs.homenix.enable && cfg.enable && pkgs.stdenv.hostPlatform.isDarwin) {
     # The Hyprland quick-settings menu is reachable on macOS through the same
     # wrapper the AeroSpace module installs.
     home.file.".config/homenix/bin/settings" = {

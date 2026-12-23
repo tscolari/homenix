@@ -18,7 +18,7 @@ let
 
 in
 {
-  config = lib.mkIf (config.programs.homenix.enable && cfg.enable && pkgs.stdenv.isDarwin) {
+  config = lib.mkIf (config.programs.homenix.enable && cfg.enable && pkgs.stdenv.hostPlatform.isDarwin) {
     targets.darwin.defaults.NSGlobalDomain = {
       # Window corner radius (macOS 26.4+): 26 is Tahoe, 10 is Sequoia.
       NSConvolutionOverride1 = 5.0;

@@ -10,14 +10,14 @@ with lib;
 let
 
   nixGLWrapIfReq = pkg:
-    if pkgs.stdenv.isLinux && config.lib ? nixGL
+    if pkgs.stdenv.hostPlatform.isLinux && config.lib ? nixGL
     then config.lib.nixGL.wrap pkg
     else pkg;
 
   cfg = config.programs.homenix.firefox_profiles;
 
   firefoxBin =
-    if pkgs.stdenv.isDarwin then
+    if pkgs.stdenv.hostPlatform.isDarwin then
       "${cfg.package}/Applications/Firefox.app/Contents/MacOS/firefox"
     else
       "${cfg.package}/bin/firefox";
@@ -35,8 +35,8 @@ in
     package = mkOption {
       type = types.package;
       # See modules/packages: the wrapped darwin build loses profile access.
-      default = if pkgs.stdenv.isDarwin then pkgs.firefox-bin-unwrapped else pkgs.firefox;
-      defaultText = literalExpression "if pkgs.stdenv.isDarwin then pkgs.firefox-bin-unwrapped else pkgs.firefox";
+      default = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.firefox-bin-unwrapped else pkgs.firefox;
+      defaultText = literalExpression "if pkgs.stdenv.hostPlatform.isDarwin then pkgs.firefox-bin-unwrapped else pkgs.firefox";
       description = "Firefox package";
     };
   };
@@ -48,7 +48,7 @@ in
       ];
 
       file = lib.mkMerge [
-        (lib.mkIf pkgs.stdenv.isLinux {
+        (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
           ".local/share/applications/work-firefox.desktop".text = ''
             [Desktop Entry]
             Actions=new-private-window;new-window;profile-manager-window
@@ -107,7 +107,7 @@ in
           '';
         })
 
-        (lib.mkIf pkgs.stdenv.isDarwin {
+        (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
           "Applications/Work Firefox.app/Contents/Info.plist".text = ''
             <?xml version="1.0" encoding="UTF-8"?>
             <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

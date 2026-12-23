@@ -14,7 +14,7 @@ let
   # Manager's wrapper is absent on NixOS and is never needed on Darwin.
   nixGLWrapIfNeeded =
     package:
-    if pkgs.stdenv.isLinux && config.lib ? nixGL then config.lib.nixGL.wrap package else package;
+    if pkgs.stdenv.hostPlatform.isLinux && config.lib ? nixGL then config.lib.nixGL.wrap package else package;
 
   # Zed external formatter mirroring nvim's conform pipeline for Go: goimports,
   # then gci grouping the current module's imports last. Reads the buffer on

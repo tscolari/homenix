@@ -54,7 +54,7 @@ in
     };
   };
 
-  config = mkIf (config.programs.homenix.enable && cfg.enable && pkgs.stdenv.isDarwin) {
+  config = mkIf (config.programs.homenix.enable && cfg.enable && pkgs.stdenv.hostPlatform.isDarwin) {
     # Status half of the bar; OmniWM's own workspace bar is the other half
     # (workspaceBar in ./settings.nix).
     programs.homenix.sketchybar = {

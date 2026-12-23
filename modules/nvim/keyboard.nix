@@ -35,7 +35,7 @@ in
       '';
 
       globals.clipboard =
-        if pkgs.stdenv.isDarwin then
+        if pkgs.stdenv.hostPlatform.isDarwin then
           {
             name = "macOS-clipboard";
             copy = {

@@ -14,7 +14,7 @@ let
 in
 
 {
-  config = mkIf (cfg.enable && config.programs.homenix.enable && pkgs.stdenv.isDarwin) {
+  config = mkIf (cfg.enable && config.programs.homenix.enable && pkgs.stdenv.hostPlatform.isDarwin) {
     home.file = {
       ".config/homenix/bin/homenix-choose" = {
         source = ../../bin/darwin-choose;

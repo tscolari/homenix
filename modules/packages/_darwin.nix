@@ -14,7 +14,7 @@ let
 in
 
 {
-  config = mkIf (cfg.enable && config.programs.homenix.enable && !pkgs.stdenv.isLinux) {
+  config = mkIf (cfg.enable && config.programs.homenix.enable && !pkgs.stdenv.hostPlatform.isLinux) {
     home.packages = with pkgs; [
       maccy # clipboard manager — configure shortcut and history via app preferences
       choose-gui # "rofi" equivalent

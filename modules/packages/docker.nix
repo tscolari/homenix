@@ -21,7 +21,7 @@ in
     #
     # On Linux the daemon is native and belongs to the system config
     # (virtualisation.docker), not here.
-    services.colima = lib.mkIf pkgs.stdenv.isDarwin {
+    services.colima = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
       enable = true;
 
       profiles.default = {

@@ -16,7 +16,7 @@ in
   config = mkIf (config.programs.homenix.enable && cfg.enable) {
     programs.zsh = {
       initContent = lib.mkBefore (
-        if pkgs.stdenv.isLinux then
+        if pkgs.stdenv.hostPlatform.isLinux then
           ''
             alias pbcopy="wl-copy";
             alias pbpaste="wl-paste -n";

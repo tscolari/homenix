@@ -19,7 +19,7 @@ in
     };
   };
 
-  config = mkIf (cfg.enable && config.programs.homenix.enable && pkgs.stdenv.isLinux) {
+  config = mkIf (cfg.enable && config.programs.homenix.enable && pkgs.stdenv.hostPlatform.isLinux) {
     # Flathub apps commonly only request the x11 socket. Under a pure
     # Wayland compositor (no XWayland fallback path) that leaves them
     # unable to open a window at all. This is unioned with each app's

@@ -156,7 +156,7 @@ in
         // optionalAttrs (cfg.email != null) { email = cfg.email; };
 
         credential.helper =
-          if pkgs.stdenv.isDarwin then
+          if pkgs.stdenv.hostPlatform.isDarwin then
             "osxkeychain"
           else
             "${

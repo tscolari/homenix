@@ -134,7 +134,7 @@ in
     };
   };
 
-  config = mkIf (config.programs.homenix.enable && cfg.enable && pkgs.stdenv.isDarwin) {
+  config = mkIf (config.programs.homenix.enable && cfg.enable && pkgs.stdenv.hostPlatform.isDarwin) {
     home.packages = [ cfg.package ];
 
     # Copy (not symlink) — Karabiner calls unlink() on karabiner.json before

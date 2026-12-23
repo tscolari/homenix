@@ -64,7 +64,7 @@ in
     };
   };
 
-  config = mkIf (config.programs.homenix.enable && cfg.enable && pkgs.stdenv.isDarwin) {
+  config = mkIf (config.programs.homenix.enable && cfg.enable && pkgs.stdenv.hostPlatform.isDarwin) {
     programs.sketchybar = {
       enable = true;
       package = cfg.package;
