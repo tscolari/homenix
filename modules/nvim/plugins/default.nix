@@ -133,8 +133,14 @@ in
         customPlugins.goalt-nvim
         # nvim-neotest-neotest-vim-test
 
-        pkgs.homenix.vimExtraPlugins.guihua-lua-ray-x
-        pkgs.homenix.vimExtraPlugins.vgit-nvim-tanvirtin
+        # nixpkgs' guihua-lua builds the native fzy lib and skips the modules
+        # that fail the require check; the NixNeovimPlugins one does neither.
+        guihua-lua
+        # vgit requires plenary, but the NixNeovimPlugins package doesn't
+        # declare it, so the build-time neovim require check fails.
+        (pkgs.homenix.vimExtraPlugins.vgit-nvim-tanvirtin.overrideAttrs (old: {
+          dependencies = (old.dependencies or [ ]) ++ [ pkgs.vimPlugins.plenary-nvim ];
+        }))
       ];
     };
   };
