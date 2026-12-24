@@ -17,6 +17,12 @@ in
       plugins.cmp.settings = {
         autoEnableSources = true;
 
+        # Always highlight the first (best-ranked) entry. The default
+        # PreselectMode.Item honours the LSP `preselect` flag, which can
+        # land the cursor in the middle of the sorted list.
+        preselect = "cmp.PreselectMode.None";
+        completion.completeopt = "menu,menuone,noinsert";
+
         # Snippet configuration
         snippet.expand = ''
           function(args)
@@ -57,7 +63,7 @@ in
             __raw = ''
               cmp.mapping(function(fallback)
                 if cmp.visible() then
-                  cmp.select_next_item()
+                  cmp.select_prev_item()
                 elseif vim.fn["vsnip#available"]() == 1 then
                   vim.fn.feedkeys(vim.api.nvim_replace_termcodes("<Plug>(vsnip-expand-or-jump)", true, true, true), "")
                 else
@@ -83,7 +89,7 @@ in
             __raw = ''
               cmp.mapping(function()
                 if cmp.visible() then
-                  cmp.select_prev_item()
+                  cmp.select_next_item()
                 elseif vim.fn["vsnip#jumpable"](-1) == 1 then
                   vim.fn.feedkeys(vim.api.nvim_replace_termcodes("<Plug>(vsnip-jump-prev)", true, true, true), "")
                 end
