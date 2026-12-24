@@ -18,7 +18,8 @@ let
   # On Linux, wraps with nixGL when available (for non-NixOS GL support).
   # On Darwin, always a no-op — native GL works without wrapping.
   nixGLWrapIfReq =
-    pkg: if pkgs.stdenv.hostPlatform.isLinux && config.lib ? nixGL then config.lib.nixGL.wrap pkg else pkg;
+    pkg:
+    if pkgs.stdenv.hostPlatform.isLinux && config.lib ? nixGL then config.lib.nixGL.wrap pkg else pkg;
 
   # Drops packages nixpkgs doesn't ship for the current platform (mostly
   # binary-only clients - e.g. Spotify/Slack ship for x86_64-linux and
@@ -82,8 +83,9 @@ in
           cilium-cli
           unstable.claude-agent-acp
           claude-code
-          codex
           cloudflared
+          codebook
+          codex
           concurrently
           curl
           delve
@@ -205,7 +207,10 @@ in
         # Darwin: Mozilla's signed bundle. nixpkgs' wrapper swaps the main
         # executable for a script and ad-hoc re-signs it, so every rebuild is a
         # new code identity to macOS and loses access to the profile dir.
-        if pkgs.stdenv.hostPlatform.isDarwin then pkgs.firefox-bin-unwrapped else nixGLWrapIfReq pkgs.firefox
+        if pkgs.stdenv.hostPlatform.isDarwin then
+          pkgs.firefox-bin-unwrapped
+        else
+          nixGLWrapIfReq pkgs.firefox
       );
   };
 }
