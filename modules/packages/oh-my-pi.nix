@@ -147,14 +147,21 @@ in
 
     # omp's marketplace commands shell out to `git` by bare name; activation
     # runs before the new profile is on PATH, so it must be added here too.
+    #
+    # This needs the network, which a nixos-rebuild switch can briefly take
+    # down (DNS fails while networking restarts). A failure must not abort
+    # the whole activation: that skips the systemd reload/restart step and
+    # leaves user services running the previous generation.
     home.activation.ompMarketplaceSetup = lib.hm.dag.entryAfter [ "setupHomenixConfigFolder" ] ''
-      export PATH="${config.programs.git.package}/bin:$PATH"
+      (
+        export PATH="${config.programs.git.package}/bin:$PATH"
 
-      ${marketplaceAddScript}
+        ${marketplaceAddScript}
 
-      ${ompBin} plugin marketplace update
+        ${ompBin} plugin marketplace update
 
-      ${pluginInstallScript}
+        ${pluginInstallScript}
+      ) || warnEcho "omp marketplace setup failed (offline?); re-run home-manager activation to retry"
     '';
   };
 }
