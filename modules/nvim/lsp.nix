@@ -189,11 +189,11 @@ in
             ".git/"
             "go.mod"
           ];
-          # Advertise cmp-nvim-lsp's capabilities (snippet support, etc.) to every
-          # server, same as `require('cmp_nvim_lsp').default_capabilities()` used to do
-          # via the now-unused `plugins.lsp.capabilities` hook.
+          # Advertise blink.cmp's completion capabilities (snippet support, etc.) to
+          # every server. nixvim's `plugins.blink-cmp.setupLspCapabilities` goes
+          # through the unused `plugins.lsp.capabilities` hook, so set it here.
           capabilities = {
-            __raw = "require('cmp_nvim_lsp').default_capabilities()";
+            __raw = "require('blink.cmp').get_lsp_capabilities()";
           };
         };
 

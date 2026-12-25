@@ -35,13 +35,7 @@ in
       plugins = {
         alpha.enable = true;
         avante.enable = true;
-        cmp.enable = true;
-        cmp-buffer.enable = true;
-        cmp-calc.enable = false;
-        cmp-nvim-lsp.enable = true;
-        cmp-nvim-lua.enable = true;
-        cmp-path.enable = true;
-        cmp-vsnip.enable = true;
+        blink-cmp.enable = true;
         comment.enable = true;
         conform-nvim.enable = true;
         copilot-cmp.enable = false;
@@ -58,7 +52,8 @@ in
         lir.enable = true;
         lsp-format.enable = true;
         lspconfig.enable = true;
-        lsp-signature.enable = true;
+        # blink-cmp draws the signature window (completion.nix).
+        lsp-signature.enable = false;
         lspkind.enable = true;
         lspsaga.enable = true;
         lualine.enable = true;
@@ -124,8 +119,6 @@ in
         vim-test
         vim-trailing-whitespace
         vim-unimpaired
-        vim-vsnip
-        vim-vsnip-integ
         vista-vim
 
         # customPlugins.join-vim

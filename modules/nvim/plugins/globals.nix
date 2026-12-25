@@ -15,11 +15,6 @@ in
   config = mkIf enabled {
     programs.nixvim = {
       globals = {
-        vsnip_snippet_dirs = [
-          "${config.xdg.configHome}/snippets"
-          "${config.xdg.configHome}/lua/user/snippets"
-        ];
-
         # Blankline
         indent_blankline_char = "▏";
         indent_blankline_filetype_exclude = [

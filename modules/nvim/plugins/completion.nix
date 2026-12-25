@@ -14,123 +14,61 @@ in
 {
   config = mkIf enabled {
     programs.nixvim = {
-      plugins.cmp.settings = {
-        autoEnableSources = true;
+      plugins.blink-cmp.settings = {
+        keymap = {
+          # <C-y> accept, <C-n>/<C-p>/<Up>/<Down> select, <C-e> cancel,
+          # <C-space> show/toggle docs, <C-b>/<C-f> scroll docs, <Tab>/<S-Tab> snippets.
+          preset = "default";
 
-        # Always highlight the first (best-ranked) entry. The default
-        # PreselectMode.Item honours the LSP `preselect` flag, which can
-        # land the cursor in the middle of the sorted list.
-        preselect = "cmp.PreselectMode.None";
-        completion.completeopt = "menu,menuone,noinsert";
+          # Snippet jumps stay on <C-j>/<C-k>. This replaces the preset's <C-k>
+          # signature toggle; the signature window already opens while typing.
+          "<C-j>" = [
+            "snippet_forward"
+            "fallback"
+          ];
+          "<C-k>" = [
+            "snippet_backward"
+            "fallback"
+          ];
+        };
 
-        # Snippet configuration
-        snippet.expand = ''
-          function(args)
-            vim.fn["vsnip#anonymous"](args.body)
-          end
-        '';
+        # Snippets expand through vim.snippet; friendly-snippets is picked up
+        # from the runtimepath.
+        snippets.preset = "default";
 
-        sources = [
-          # { name = "copilot"; }
-          { name = "nvim_lsp"; }
-          { name = "nvim_lua"; }
-          { name = "vsnip"; }
-          { name = "buffer"; }
-          { name = "path"; }
+        sources.default = [
+          "lsp"
+          "path"
+          "snippets"
+          "buffer"
         ];
 
-        # Mapping configuration
-        mapping = {
-          "<C-y>" = {
-            __raw = "cmp.mapping.confirm({ select = true })";
+        completion = {
+          # Highlight the first (best-ranked) entry without inserting it until
+          # it is accepted.
+          list.selection = {
+            preselect = true;
+            auto_insert = false;
           };
 
-          "<C-n>" = {
-            __raw = ''
-              cmp.mapping(function(fallback)
-                if cmp.visible() then
-                  cmp.select_next_item()
-                elseif vim.fn["vsnip#available"]() == 1 then
-                  vim.fn.feedkeys(vim.api.nvim_replace_termcodes("<Plug>(vsnip-expand-or-jump)", true, true, true), "")
-                else
-                  fallback()
-                end
-              end, { "i", "s" })
-            '';
-          };
+          menu.border = "rounded";
 
-          "<Up>" = {
-            __raw = ''
-              cmp.mapping(function(fallback)
-                if cmp.visible() then
-                  cmp.select_prev_item()
-                elseif vim.fn["vsnip#available"]() == 1 then
-                  vim.fn.feedkeys(vim.api.nvim_replace_termcodes("<Plug>(vsnip-expand-or-jump)", true, true, true), "")
-                else
-                  fallback()
-                end
-              end, { "i", "s" })
-            '';
-          };
-
-          "<C-p>" = {
-            __raw = ''
-              cmp.mapping(function()
-                if cmp.visible() then
-                  cmp.select_prev_item()
-                elseif vim.fn["vsnip#jumpable"](-1) == 1 then
-                  vim.fn.feedkeys(vim.api.nvim_replace_termcodes("<Plug>(vsnip-jump-prev)", true, true, true), "")
-                end
-              end, { "i", "s" })
-            '';
-          };
-
-          "<Down>" = {
-            __raw = ''
-              cmp.mapping(function()
-                if cmp.visible() then
-                  cmp.select_next_item()
-                elseif vim.fn["vsnip#jumpable"](-1) == 1 then
-                  vim.fn.feedkeys(vim.api.nvim_replace_termcodes("<Plug>(vsnip-jump-prev)", true, true, true), "")
-                end
-              end, { "i", "s" })
-            '';
-          };
-
-          "<C-j>" = {
-            __raw = ''
-              cmp.mapping(function(fallback)
-                if vim.fn['vsnip#available']() == 1 then
-                  vim.fn.feedkeys(vim.api.nvim_replace_termcodes('<Plug>(vsnip-expand-or-jump)', true, true, true), "")
-                else
-                  fallback()
-                end
-              end, { 'i', 's' })
-            '';
-          };
-
-          "<C-k>" = {
-            __raw = ''
-              cmp.mapping(function(fallback)
-                if vim.fn['vsnip#available']() == 1 then
-                  vim.fn.feedkeys(vim.api.nvim_replace_termcodes('<Plug>(vsnip-jump-prev)', true, true, true), "")
-                else
-                  fallback()
-                end
-              end, { 'i', 's' })
-            '';
-          };
-        };
-
-        # Window configuration
-        window = {
-          completion = {
-            __raw = "cmp.config.window.bordered()";
-          };
           documentation = {
-            __raw = "cmp.config.window.bordered()";
+            auto_show = true;
+            window.border = "rounded";
           };
         };
+
+        signature = {
+          enabled = true;
+          window = {
+            border = "rounded";
+            show_documentation = true;
+          };
+        };
+
+        # Keep the command line on Neovim's native completion.
+        cmdline.enabled = false;
       };
     };
   };
