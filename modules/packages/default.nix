@@ -15,6 +15,15 @@ let
     pkgs.google-cloud-sdk.components.gke-gcloud-auth-plugin
   ];
 
+  # bazelisk picks the Bazel version from each repo's .bazelversion. Link only
+  # its binary, as both `bazelisk` and `bazel`: the package also ships a
+  # file-only `sha256sum` that would shadow the system one.
+  bazelisk = pkgs.runCommand "bazelisk-bin" { } ''
+    mkdir -p $out/bin
+    ln -s ${pkgs.bazelisk}/bin/bazelisk $out/bin/bazelisk
+    ln -s bazelisk $out/bin/bazel
+  '';
+
   # On Linux, wraps with nixGL when available (for non-NixOS GL support).
   # On Darwin, always a no-op — native GL works without wrapping.
   nixGLWrapIfReq =
@@ -76,6 +85,7 @@ in
           azure-cli
           bat
           bats
+          bazelisk
           buf
           unstable.buildkite-cli
           calcure
