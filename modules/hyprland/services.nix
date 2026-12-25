@@ -137,6 +137,18 @@ in
         Service = {
           Type = "oneshot";
           RemainAfterExit = true;
+          # The launcher copies its patched binaries to ~/.SynologyDrive and only
+          # refreshes them when the version number changes. After a rebuild of the
+          # same version they still point at old store paths, and break once those
+          # are garbage-collected. Drop a copy that came from another store path;
+          # the launcher reinstalls it. User data (data/) is not touched.
+          ExecStartPre = pkgs.writeShellScript "synology-drive-drop-stale-app" ''
+            app="$HOME/.SynologyDrive/SynologyDrive.app"
+            if [ -d "$app" ] && ! ${pkgs.gnugrep}/bin/grep -qF "${pkgs.unstable.synology-drive-client}" "$app/bin/cloud-drive-ui"; then
+              echo "Removing stale Synology Drive app copy: $app"
+              ${pkgs.coreutils}/bin/rm -rf "$app"
+            fi
+          '';
           ExecStart = "${pkgs.unstable.synology-drive-client}/bin/synology-drive";
           ExecStop = "${pkgs.unstable.synology-drive-client}/bin/synology-drive stop";
           # Bundled Qt5 has no wayland plugin and overflows font sizes from HiDPI scale hints via XWayland.
